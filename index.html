@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5eee3">
+  <title>Happy Birthday, Shaa ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:#f7f0e6; --paper:#fffaf2; --sand:#e9d9c5; --brown:#725b49;
+      --deep:#49382d; --rose:#b78372; --muted:#9b8574; --line:#eadccc;
+      --shadow:0 18px 55px rgba(92,68,48,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--deep);font-family:'DM Sans',sans-serif}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .grain{position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+    .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:70px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fffaf4 0%,#f7f0e6 58%,#eee1d1 100%)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #d9c6b1;border-radius:50%;width:420px;height:420px;opacity:.45}
+    .hero:before{top:-250px;left:-160px}.hero:after{bottom:-270px;right:-160px;width:520px;height:520px}
+    .hero-inner{max-width:760px;position:relative;z-index:1}
+    .eyebrow{text-transform:uppercase;letter-spacing:.28em;font-size:.68rem;color:var(--muted)}
+    .tiny-flower{font-size:2rem;color:var(--rose);margin:24px 0 8px}
+    h1{font:500 clamp(3.4rem,10vw,7rem)/.98 'Playfair Display',serif;color:var(--brown);margin:15px 0}
+    h1 em{font-weight:500;color:var(--rose)}
+    .hero p{max-width:540px;margin:22px auto 30px;line-height:1.9;color:#8b7664}
+    .pill{border:1px solid #c9aa91;color:var(--brown);background:transparent;border-radius:999px;padding:13px 24px;transition:.25s}
+    .pill:hover{background:var(--brown);color:#fffaf2;transform:translateY(-2px)}
+    .scroll-note{margin-top:55px;color:#a38e7c;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+    section{padding:90px 22px}
+    .wrap{width:min(930px,100%);margin:auto}
+    .section-kicker{text-align:center;text-transform:uppercase;letter-spacing:.22em;font-size:.68rem;color:var(--rose);margin-bottom:12px}
+    h2{font:500 clamp(2.1rem,5vw,3.5rem)/1.1 'Playfair Display',serif;color:var(--brown);text-align:center;margin:0 0 18px}
+    .lead{text-align:center;max-width:610px;line-height:1.85;color:#927e6c;margin:0 auto 42px}
+    .letter-area{background:#efe4d6}
+    .envelope-wrap{display:grid;place-items:center;min-height:330px}
+    .envelope{position:relative;width:min(440px,90vw);height:250px;background:#d9bfa7;border-radius:5px;box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer;transition:transform .3s}
+    .envelope:hover{transform:translateY(-5px)}
+    .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 49.5%,#c8a98d 50%),linear-gradient(220deg,transparent 49.5%,#c8a98d 50%);clip-path:polygon(0 0,100% 0,50% 68%);z-index:2}
+    .envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#e6cfb9 50%,transparent 50%),linear-gradient(-35deg,#e6cfb9 50%,transparent 50%);clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:3}
+    .seal{z-index:4;width:54px;height:54px;border-radius:50%;background:#a86f60;color:#fff5e9;display:grid;place-items:center;font:1.5rem 'Playfair Display';box-shadow:0 5px 15px #725b4933}
+    .tap-hint{margin-top:20px;text-align:center;color:#8f7865;font-size:.86rem}
+    .letter{display:none;background:var(--paper);border:1px solid var(--line);padding:clamp(25px,6vw,58px);border-radius:5px;box-shadow:var(--shadow);max-width:740px;margin:20px auto 0;line-height:2;font-size:1rem;animation:rise .7s ease}
+    .letter.open{display:block}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .letter p{margin:0 0 17px}.sign{font:italic 1.65rem 'Playfair Display';text-align:right;color:var(--rose);margin-top:25px}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .photo{min-height:270px;background:#e9dccd;border:1px solid #e0cebb;position:relative;overflow:hidden;border-radius:4px}
+    .photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+    .photo .placeholder{height:100%;min-height:270px;display:grid;place-items:center;text-align:center;padding:20px;color:#9a806b;background:linear-gradient(145deg,#eee2d4,#e4d2c0)}
+    .placeholder span{display:block;font:1.2rem 'Playfair Display';margin-top:8px}
+    .caption{text-align:center;color:#927e6c;font-size:.8rem;margin-top:12px}
+    .countdown-area{background:#f0e6d9}
+    .date-control{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:25px auto}
+    .date-control input{border:1px solid #d8c4b0;background:#fffaf2;border-radius:999px;padding:11px 15px;color:var(--brown)}
+    .timer{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:600px;margin:32px auto}
+    .timebox{background:#fffaf2;border:1px solid #e6d8c8;padding:22px 10px;text-align:center;border-radius:5px}
+    .timebox strong{display:block;font:500 clamp(2rem,6vw,3.4rem) 'Playfair Display';color:var(--brown)}
+    .timebox span{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:#a18b78}
+    #countdownMessage{text-align:center;color:#8c7563;min-height:24px}
+    .music-card{max-width:560px;margin:auto;background:var(--paper);border:1px solid var(--line);padding:25px;border-radius:5px;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow)}
+    .disc{width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#caa68c,#8c6655);color:#fff;font-size:1.5rem}
+    .music-info{flex:1}.music-info strong{display:block;font:1.2rem 'Playfair Display';margin-bottom:5px}.music-info small{color:#9b8574}
+    .music-btn{border:0;background:var(--brown);color:white;width:44px;height:44px;border-radius:50%;font-size:1rem}
+    .music-note{text-align:center;color:#9b8574;font-size:.78rem;margin-top:15px}
+    .surprise{text-align:center;padding-bottom:110px}
+    .gift{font-size:4rem;display:block;margin:20px auto;animation:sway 2.4s ease-in-out infinite}
+    @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+    .surprise-message{display:none;max-width:620px;margin:28px auto 0;background:var(--paper);padding:30px;border:1px solid var(--line);line-height:1.9;box-shadow:var(--shadow)}
+    .surprise-message.show{display:block;animation:rise .6s ease}
+    footer{text-align:center;padding:26px;color:#a38d7b;font-size:.76rem;letter-spacing:.08em}
+    .floating{position:fixed;bottom:-30px;z-index:20;pointer-events:none;animation:float 5s linear forwards;color:#b78372}
+    @keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+    @media(max-width:650px){.gallery{grid-template-columns:1fr}.photo,.photo .placeholder{min-height:310px}.timer{gap:7px}.timebox{padding:16px 4px}.timebox span{font-size:.55rem}.music-card{padding:17px}}
+  </style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">A little celebration, from syaa</div>
+    <div class="tiny-flower">✿</div>
+    <h1>Happy Birthday,<br><em>Aisha Alya Mukhbita</em></h1>
+    <p>For my favorite girl, it's you Shaa. Semoga hari ini membawa hangat yang sama seperti hangat yang selalu kamu berikan.</p>
+    <button class="pill" onclick="document.querySelector('#surat').scrollIntoView({behavior:'smooth'})">Ada sesuatu buat kamu ↓</button>
+    <div class="scroll-note">scroll slowly · this page is yours, 
+    </p>pelan aja scrollnya
+    </div>
+  </div>
+</header>
+
+<section class="letter-area" id="surat">
+  <div class="wrap">
+    <div class="section-kicker">A letter for you</div>
+    <h2>Surat kecil untuk Shaa</h2>
+    <p class="lead">Aku ada surat nii, dibacaa yaaa.</p>
+    <div class="envelope-wrap">
+      <div>
+        <div class="envelope" role="button" tabindex="0" aria-label="Buka amplop surat" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
+          <div class="seal">♡</div>
+        </div>
+        <div class="tap-hint">sentuh amplopnya buat buka suratnya ♡</div>
+      </div>
+    </div>
+    <article class="letter" id="letter">
+      <p>Selamat ulang tahun, Shaaaa. 🤎</p>
+      <p>EHH ini bacanya sendirii kann??, semoga sendiri dehh, soalnya ini khusus buat kamuu, orang lain gabolee tauu😁. YEAYYY udah ulang tahun ajaa nii, udah 18 tahun yekannn, bisa dipanggil onty alyaa hehew🙊 </p>
+      <p>Semoga di tahun ini,, kamu selalu dikasih kesehatan yaa shaaa, di lancarkan apapun jalannyaa, oh iyaa semogaa sering senyumm, kurang jugaa sedihnyaa. Wish you all the best yaa shaa, semoga hal-hal baik selalu dateng ke kamuu teruss🤗🤗. </p>
+      <p>ehh iyaaa, udah desember ajaa yaaa, bentar lagii anuu dongg🤐, ehh padahal kaya baru sebentar wehh... tapii gapapaaa yaa, harus senengg dongg, eh jadi pengen liat muka merahmu lagiii😜, lucuuu.</p>
+      <p>Makasihh banyak yaa sayangg, kamu udah bikin banyak seneng buat akuuu, ceritamuu, lucumuu, all about you, makasih jugaa udah selalu bikin hari-hariku jadi lebih berarti, bikin aku improve lebih baik setiap harinya, bikin aku tambah baik sedikit demi sedikit, MAKASIH BANYAKK SAYANGG😊.</p>
+      <p>ohh iyaaa, kalau lagi capekk, sedihh, istirahat duluu yaa shaa. INGETT "capek boleh, nyerah jangan". Keep spirit shaa, inget masi banyak orang lain yang peduli ke kamuu yaaa😊 (ex; akuu yang selalu sayang ke kamuuu, cihuyy🫶).</p>
+      <p>kaloo lagi ada masalah dan pengen ceritaa, bilang yaa shaa, aku selalu disini kok, selalu doain apapun yang terbaik buat kamuu. Walaupun aku gabisa ngilangin masalahnya, tapi aku mau dan bakal seneng banget kalo kamu jadiin spiderman fav🕷️. buat tempat kamu ngerasa aman dan tenang.</p>
+      <p>Maaf jugaa belum bisaa nemenin kamuu teruss, aku masi banyak kurangnyaa😭. aku harap kita bisa terus buat cerita-cerita lucuu, buat kenangan besok yang lebih indah😉.</p>
+      <p>ehh kok jadi sedih yaaa, jangan sedih plisss, harus seneng, kan hari ini hari ulang tahunnya kamuu, YEAYY. Udah tua bener yaaa,, mana kemaren sempet ikut golongan tua ziaroh kann (udah se-vintage ituu, wgwgwgwg) HERAN BANGETT,, wleeee</p>
+      <p>ILYSM😘</p>
+      <div class="sign">syaa. ♡</div>
+    </article>
+  </div>
+</section>
+
+<section id="kenangan">
+  <div class="wrap">
+    <div class="section-kicker">Little moments, bifoto
+      g feelings</div>
+    <h2>Our little memories</h2>
+    <p class="lead">Beberapa ruang kecil untuk menyimpan momen-momen favorit kita.</p>
+    <div class="gallery">
+      <div><div class="photo"><img src="assets/foto-1.jpeg" alt="Kenangan pertama" onerror="this.style.display='none'"><div class="placeholder">♡<span>Foto kenangan 01</span><small>assets/foto-1.jpeg</small></div></div><div class="caption">inget ini kan,, awal mula fotbar😜</div></div>
+      <div><div class="photo"><img src="assets/foto-2.jpeg" alt="Kenangan kedua" onerror="this.style.display='none'"><div class="placeholder">✿<span>Foto kenangan 02</span><small>assets/foto-2.jpeg</small></div></div><div class="caption">gasengaja ketemu, tapi emang kayae dikasi jalannya gitu deh😜</div></div>
+      <div><div class="photo"><img src="assets/foto-3.jpeg" alt="Kenangan ketiga" onerror="this.style.display='none'"><div class="placeholder">♡<span>Foto kenangan 03</span><small>assets/foto-3.jpeg</small></div></div><div class="caption">suka banget sama couple pramuka ini.</div></div>
+      <div><div class="photo"><img src="assets/foto-4.jpeg" alt="Kenangan keempat" onerror="this.style.display='none'"><div class="placeholder">✿<span>Foto kenangan 04</span><small>assets/foto-4.jpeg</small></div></div><div class="caption">untung ga sakit ya rambutnya di jepit🤭</div></div>
+      <div><div class="photo"><img src="assets/foto-5.jpeg" alt="Kenangan kelima" onerror="this.style.display='none'"><div class="placeholder">♡<span>Foto kenangan 05</span><small>assets/foto-5.jpeg</small></div></div><div class="caption">es krimya tumpah lagii,,,😭😭</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="countdown-area" id="countdown">
+  <div class="wrap">
+    <div class="section-kicker">A day worth celebrating</div>
+    <div class="date-control">
+      <label for="birthdayDate">Rabu, 23 Desember 2026 :</label>
+    </div>
+      <div class="timebox">
+        <strong id="days">I'ts your day shaa</strong><span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="musik">
+  <div class="wrap">
+    <div class="section-kicker">A song for you</div>
+    <h2>Press play, my love</h2>
+    <div class="music-card">
+      <div class="disc">♫</div>
+      <div class="music-info"><strong>Manusia paling Bahagia</strong><small>this for you sayanggg</small></div>
+      <button class="music-btn" id="playBtn" aria-label="Putar musik" onclick="toggleMusic()">▶</button>
+      <audio id="bgMusic" src="assets/musik.mp3" loop></audio>
+    </div>
+  </div>
+</section>
+
+<section class="surprise" id="kejutan">
+  <div class="wrap">
+    <div class="section-kicker">One last thing</div>
+    <h2>There's a little surprise</h2>
+    <p class="lead">Sebelum kamu pergi, ada satu hal lagi yang ingin aku kasih. </p>
+    <p>dibuka yaa shaaaa</p>
+    <span class="gift">🎁</span>
+    <button class="pill" onclick="revealSurprise()">Buka kejutanmu ♡</button>
+    <div class="surprise-message" id="surpriseMessage">
+      <div style="font-size:2rem;color:#b78372">✿ ♡ ✿</div>
+      <h2 style="font-size:2rem;margin:12px 0">Shaa, you are loved.</h2>
+      <p>Kalau aku boleh minta satu hal, semoga kamu selalu menemukan alasan buat tersenyum. Dan kalau boleh berharap lebih, semoga aku masih jadi salah satu alasan itu.</p>
+      <p><b>Happy birthday, 
+      <P>Aisha Alya Mukhbita.</P></b><br>Hari ini, besok, dan seterusnya — semoga bahagia selalu dikamu. 🤎</p>
+      <div style="font:italic 1.4rem 'Playfair Display';color:#b78372">I love you, Shaa ♡</div>
+    </div>
+  </div>
+</section>
+<footer>MADE BY SYAA · ESPECIALLY FOR SHAA ♡</footer>
+
+<script>
+  function openLetter(){
+    const letter=document.getElementById('letter');
+    letter.classList.add('open');
+    letter.scrollIntoView({behavior:'smooth',block:'center'});
+    burstHearts(12);
+  }
+  function revealSurprise(){
+    document.getElementById('surpriseMessage').classList.add('show');
+    burstHearts(30);
+  }
+  function burstHearts(amount){
+    for(let i=0;i<amount;i++){
+      const el=document.createElement('span');
+      el.className='floating';
+      el.textContent=['♡','✿','♥','✧'][Math.floor(Math.random()*4)];
+      el.style.left=Math.random()*100+'vw';
+      el.style.fontSize=(15+Math.random()*22)+'px';
+      el.style.animationDuration=(3+Math.random()*3)+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),6500);
+    }
+  }
+  const audio=document.getElementById('bgMusic');
+  const playBtn=document.getElementById('playBtn');
+  function toggleMusic(){
+    if(audio.paused){
+      audio.play().then(()=>playBtn.textContent='Ⅱ').catch(()=>alert('Tambahkan file musik.mp3 ke folder assets terlebih dahulu.'));
+    }else{audio.pause();playBtn.textContent='▶';}
+  }
+  audio.addEventListener('ended',()=>playBtn.textContent='▶');
+
+  const dateInput=document.getElementById('birthdayDate');
+  const savedDate=localStorage.getItem('shaaBirthdayDate');
+  if(savedDate) dateInput.value=savedDate;
+  dateInput.addEventListener('change',()=>{
+    localStorage.setItem('shaaBirthdayDate',dateInput.value);
+    updateCountdown();
+  });
+  function updateCountdown(){
+    const msg=document.getElementById('countdownMessage');
+    if(!dateInput.value){msg.textContent='Pilih tanggal ulang tahun untuk memulai countdown ♡';return;}
+    const parts=dateInput.value.split('-').map(Number);
+    const now=new Date();
+    let target=new Date(now.getFullYear(),parts[1]-1,parts[2],0,0,0);
+    if(target<=now) target.setFullYear(target.getFullYear()+1);
+    const diff=target-now;
+    const d=Math.floor(diff/86400000);
+    const h=Math.floor(diff%86400000/3600000);
+    const m=Math.floor(diff%3600000/60000);
+    const s=Math.floor(diff%60000/1000);
+    document.getElementById('days').textContent=String(d).padStart(2,'0');
+    document.getElementById('hours').textContent=String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+    msg.textContent='Menuju hari spesial Shaa berikutnya ♡';
+  }
+  updateCountdown();
+  setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>

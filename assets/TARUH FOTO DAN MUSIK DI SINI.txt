@@ -1,0 +1,1 @@
+Taruh foto-1.jpg, foto-2.jpg, foto-3.jpg, dan musik.mp3 di folder assets ini.
